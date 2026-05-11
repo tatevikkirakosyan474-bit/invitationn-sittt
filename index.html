@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<title>Invitation</title>
+
+<style>
+/* body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  background: #fff;
+  color: #222;
+} */
+body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  background: #f7f5f4;   /* շատ նուրբ background */
+  display: flex;
+  justify-content: center;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 720px;   /* ⭐ սա է “website feel”-ը */
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.section {
+  padding: 40px 24px;
+}
+/* MOBILE */
+@media (max-width: 768px) {
+  .wrapper {
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  body {
+    background: #fff;
+  }
+}
+/* SECTION */
+.section {
+  padding: 20px;
+  text-align: center;
+}
+
+.hero-img img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+.final-img img {
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  background: #fff;
+  display: block;
+}
+
+/* CARD */
+.paper {
+  background: #f8f8f8;
+  border-radius: 0;      /* 👈 հանում ենք rounded box feel */
+  padding: 20px;
+  margin: 0;
+  box-shadow: none;      /* 👈 հանում ենք քարտային ստվերը */
+}
+
+/* IMAGE — սա է հիմնական fix-ը */
+.paper img {
+  width: 100%;
+  height: auto;
+  object-fit: initial;
+}
+.names-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  margin: 10px 0 4px;
+  position: relative;
+}
+
+.name-item {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  font-weight: 400;
+  color: #3a3a3a;
+  letter-spacing: 1px;
+  animation: fadeName 1.2s ease forwards;
+  position: relative;
+}
+
+/* & նշանը – հիմա նույն տեսքով ինչ անուններն هستند ❣ */
+.amp {
+  font-family: 'Great Vibes', cursive;   /* նույն font */
+  font-size: 38px;                       /* մի փոքր փոքր */
+  color: #3a3a3a;                         /* նույն գույն */
+  font-weight: 400;
+  margin-top: 2px;                        /* շատ նուրբ align */
+  animation: fadeAmp 1.4s ease forwards;
+}
+
+/* underline */
+.names-wrapper::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 25%;
+  width: 50%;
+  height: 1.3px;
+  background: linear-gradient(90deg, transparent, #d8b8ae, transparent);
+  opacity: 0.4;
+  border-radius: 8px;
+  animation: underlineFade 1.4s ease forwards 0.4s;
+}
+
+/* Animations */
+@keyframes fadeName {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeAmp {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes underlineFade {
+  0% { width: 0; opacity: 0; }
+  100% { width: 50%; opacity: 0.4; }
+}
+
+.date {
+  font-size: 18px;
+}
+
+.countdown-elegant {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* small soft squares */
+.time-elegant {
+  background: #fff;
+  border-radius: 14px;
+
+  width: 62px;   /* փոքրացրած */
+  padding: 10px 0;
+
+  text-align: center;
+
+  border: 1px solid rgba(201,163,154,0.15);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+
+  transition: 0.25s ease;
+}
+
+/* subtle hover */
+.time-elegant:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+}
+
+/* numbers */
+.time-elegant span {
+  font-size: 17px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* labels */
+.time-elegant p {
+  font-size: 9px;
+  margin-top: 3px;
+  color: #b89a93;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* very light elegant line */
+
+
+
+.count-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 400;
+
+  color: #2b2b2b; /* soft black */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  margin-bottom: 14px;
+
+  position: relative;
+  display: inline-block;
+}
+
+/* soft elegant lines */
+.count-title::before,
+.count-title::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 1px;
+
+  background: linear-gradient(90deg, transparent, #c9a39a, transparent);
+}
+
+.count-title::before {
+  left: -40px;
+}
+
+.count-title::after {
+  right: -40px;
+}
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: black;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: #ddd;
+  margin: 20px 60px;
+}
+
+.program-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  font-weight: 400;
+
+  color: #2b2b2b; /* soft black */
+
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+/* lines stay nude → balance */
+.program-title::before,
+.program-title::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a39a, transparent);
+}
+
+.program-title::before {
+  left: -55px;
+}
+
+.program-title::after {
+  right: -55px;
+}
+/* timeline wrapper */
+.timeline {
+  position: relative;
+  padding-left: 20px;
+}
+
+/* elegant vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 5px;
+  bottom: 5px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(201,163,154,0.5),
+    transparent
+  );
+}
+
+/* event card (minimal luxury) */
+.event {
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  margin: 22px 0;
+  padding: 10px 15px;
+  text-align: left;
+}
+
+/* soft dot */
+.event::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 18px;
+  width: 9px;
+  height: 9px;
+  background: #c9a39a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(201,163,154,0.15);
+}
+
+/* image (only where exists) */
+.event img {
+  width: 100%;
+  height: auto !important;      /* 👈 ՊԱՐՏԱԴՐԱՊԵՍ auto */
+  object-fit: contain !important;
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.event img:hover {
+  transform: scale(1.03);
+}
+
+/* time */
+.time {
+  font-size: 13px;
+  color: #c9a39a;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+/* title */
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 500;
+
+  color: #2b2b2b; /* soft black */
+  letter-spacing: 0.5px;
+
+  margin: 6px 0 4px;
+
+  position: relative;
+  display: inline-block;
+}
+
+/* subtle underline accent */
+.title::after {
+  content: "";
+  display: block;
+  margin: 4px auto 0;
+  width: 60%;
+  height: 1px;
+
+  background: linear-gradient(90deg, transparent, #c9a39a, transparent);
+  border-radius: 2px;
+
+  opacity: 0.7;
+}
+
+/* place */
+.place {
+  font-size: 13px;
+  color: #777;
+}
+
+/* button — luxury soft */
+.map-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #c9a39a, #a8837b);
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  transition: 0.3s ease;
+}
+
+.map-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+.event {
+  border-radius: 18px;
+  transition: all 0.35s ease;
+}
+
+/* soft floating effect */
+.event:hover {
+  transform: translateY(-4px);
+}
+
+/* subtle glass glow feel */
+.event::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: radial-gradient(
+    circle at top left,
+    rgba(201,163,154,0.08),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* softer timeline line */
+.timeline::before {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(201,163,154,0.35),
+    transparent
+  );
+}
+
+/* softer dot animation */
+.event::before {
+  animation: pulseDot 2.8s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%   { box-shadow: 0 0 0 3px rgba(201,163,154,0.10); }
+  50%  { box-shadow: 0 0 0 6px rgba(201,163,154,0.18); }
+  100% { box-shadow: 0 0 0 3px rgba(201,163,154,0.10); }
+}
+
+/* title refinement */
+.title {
+  letter-spacing: 0.3px;
+}
+
+/* image softer elegance */
+.event img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+
+
+/* container */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 850px;
+  overflow: hidden;
+  border-radius: 22px;
+  margin: 20px 0;
+}
+
+/* slides */
+.slide {
+  position: absolute;
+  inset: 0;
+
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0;
+    transition: opacity 1.2s ease;
+
+
+  transform: scale(1); /* base */
+}
+
+/* active slide */
+.slide.active {
+  opacity: 1;
+  transform: scale(1.06); /* subtle zoom */
+  transition: opacity 1.2s ease, transform 3.5s ease;
+}
+
+/* elegant white overlay */
+.slider-overlay {
+  position: absolute;
+  inset: 0;
+
+  /* ավելի քիչ թափանցիկ, ավելի clean */
+  background: rgba(255,255,255,0.12);
+}
+
+.calendar-soft {
+  background: #fff;
+  border-radius: 26px;
+  padding: 20px;
+  margin: 15px 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+}
+
+.month-title {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+/* weekdays */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 11px;
+  color: #aaa;
+  margin: 10px 0;
+}
+
+/* days */
+.days-soft {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.days-soft span {
+  padding: 10px 0;
+  font-size: 13px;
+  border-radius: 12px;
+  background: #f7f7f7;
+  transition: 0.25s;
+  color: #333;
+}
+
+/* empty */
+.empty {
+  background: transparent !important;
+}
+
+/* hover soft */
+.days-soft span:hover {
+  transform: scale(1.05);
+  background: #f0f0f0;
+}
+
+a.heart-day,
+span.heart-day {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;      /* փոքր-ինչ ավելի մեծ՝ eye focus */
+  height: 46px;
+  margin: auto;
+
+  font-size: 20px;  /* refined luxury */
+  font-weight: 600;
+  color: #c9a39a;
+
+  /* smoother premium glow */
+  background: radial-gradient(
+    circle at top left,
+    rgba(201,163,154,0.32),
+    rgba(201,163,154,0.10)
+  );
+
+  border-radius: 16px;
+  border: 1px solid rgba(201,163,154,0.38);
+
+  position: relative;
+
+  /* soft elegant lift */
+  box-shadow:
+    0 12px 28px rgba(201,163,154,0.22),
+    0 4px 10px rgba(0,0,0,0.05);
+
+  /* subtle breathing animation */
+  animation: heartPulse 2.9s infinite ease-in-out;
+}
+
+/* luxury pulse animation (very soft!) */
+@keyframes heartPulse {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 22px rgba(201,163,154,0.20),
+      0 3px 8px rgba(0,0,0,0.04);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 14px 32px rgba(201,163,154,0.32),
+      0 4px 10px rgba(0,0,0,0.06);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 22px rgba(201,163,154,0.20),
+      0 3px 8px rgba(0,0,0,0.04);
+  }
+}
+/* bigger soft heart behind */
+
+/* subtle underline (optional luxury touch) */
+
+.note {
+  margin-top: 14px;
+  font-size: 15px; /* մի քիչ մեծ */
+  color: #c9a39a;
+  letter-spacing: 1.5px;
+  font-style: italic;
+  font-weight: 500;
+  position: relative;
+  display: inline-block;
+}
+
+/* small elegant line under text */
+.note::after {
+  content: "";
+  display: block;
+  margin: 6px auto 0;
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a39a, transparent);
+  border-radius: 2px;
+}
+
+.invitation-message {
+  position: relative;
+  margin: 20px 10px;
+  border-radius: 22px;
+
+  height: 800px;
+
+  background-image: url("your-image.jpg");
+  background-size: cover;        /* ⭐ ոչ contain → չի թողնում դատարկ տարածք */
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+.invitation-message::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(255,255,255,0.35);
+}
+
+/* soft transparent layer */
+/* .invitation-message::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+} */
+
+/* text container */
+.message-overlay {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  z-index: 2;
+}
+/* text style */
+.msg-text {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  max-width: 90%;
+}
+
+.final-text {
+  font-size: 15px;
+  color: #c9a39a;
+  font-style: italic;
+  letter-spacing: 0.8px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.music-toggle-box {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 999;
+}
+
+.music-btn {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 26px;
+  color: #c9a39a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffffdd;
+
+  box-shadow:
+    0 6px 16px rgba(0,0,0,0.12),
+    0 2px 6px rgba(0,0,0,0.05);
+
+  transition: 0.25s ease;
+}
+
+.music-btn.active {
+  background: #c9a39a;
+  color: #fff;
+}
+
+a.heart-day {
+  display: inline-block;
+  color: #c9a39a !important;
+  text-decoration: none;
+}
+
+
+@media (max-width: 480px) {
+  .wrapper {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .paper {
+    margin: 10px 6px;
+    padding: 16px;
+  }
+
+  .names-wrapper {
+    gap: 14px;
+  }
+
+  .name-item {
+    font-size: 34px;
+  }
+
+  .amp {
+    font-size: 30px;
+  }
+
+  .hero-slider {
+    height: 420px;
+  }
+
+  .event img {
+    height: auto;
+    max-height: 180px;
+  }
+
+  .time-elegant {
+    width: 52px;
+  }
+}
+
+
+.moment-credit {
+  text-align: center;
+  margin: 30px 0 10px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.moment-credit a {
+  text-decoration: none;
+  color: rgba(201,163,154,0.7); /* նուրբ վարդագույն */
+  font-family: 'Playfair Display', serif;
+
+  position: relative;
+  transition: 0.3s ease;
+}
+
+/* underline luxury line */
+.moment-credit a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a39a, transparent);
+  opacity: 0.6;
+}
+
+/* hover effect */
+.moment-credit a:hover {
+  color: #c9a39a;
+  letter-spacing: 3px;
+}
+
+
+</style>
+
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- COVER IMAGE (ՆՈՒՅՆ ՉԱՓԻ) -->
+ <div class="section paper hero-img">
+    <img src="cover.jpg" alt="">
+  </div>
+
+
+
+<audio id="weddingMusic" loop>
+  <source src="YOUR-MUSIC.mp3" type="audio/mp3">
+</audio>
+
+
+
+
+
+<div class="music-toggle-box">
+  <button id="musicBtn" class="music-btn">
+    ♫
+  </button>
+</div>
+
+<!-- <audio id="weddingMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio> -->
+
+  <!-- NAMES + COUNTDOWN -->
+  <div class="section paper ">
+    <div class="names-wrapper">
+
+
+      
+  <span class="name-item">Armen</span>
+  <span class="amp">&</span>
+  <span class="name-item">Asya</span>
+</div>
+    <div class="date">07 • 06 • 2026</div>
+
+    <h3 class="count-title">Մինչ մեր օրը մնաց</h3>
+
+ <div class="countdown-elegant reveal">
+
+  <div class="time-elegant">
+    <span id="days">00</span>
+    <p>Օր</p>
+  </div>
+
+  <div class="time-elegant">
+    <span id="hours">00</span>
+    <p>Ժամ</p>
+  </div>
+
+  <div class="time-elegant">
+    <span id="minutes">00</span>
+    <p>Րոպե</p>
+  </div>
+
+  <div class="time-elegant">
+    <span id="seconds">00</span>
+    <p>Վայրկյան</p>
+  </div>
+
+</div>
+
+  <div class="divider"></div>
+
+<div class="invitation-message">
+  <div class="message-overlay reveal">
+    <p class="msg-text">
+      Սերը մեզ բերեց այստեղ,<br> որտեղ սկսվում է մեր հավերժությունը
+    </p>
+  </div>
+</div>
+
+  <!-- PROGRAM -->
+<div class="section paper reveal">
+
+
+  <h2 class="program-title">Մեր Օրը</h2>
+
+  <div class="timeline">
+<div class="event">
+  <img src="house-groom.png" alt="">
+  <div class="time">10:00</div>
+  <div class="title">Փեսայի տուն</div>
+  <div class="place">Երևան, Չարենց 31</div>
+
+  <a class="map-btn"
+     href="https://www.google.com/maps/search/?api=1&query=Charents+31,+Yerevan,+Armenia"
+     target="_blank">
+    Բացել քարտեզ
+  </a>
+</div>
+
+    <div class="event">
+      <img src="house-bride.png" alt="">
+      <div class="time">12:00</div>
+      <div class="title">Հարսի տուն</div>
+      <div class="place">Արզնի Գարդեն</div>
+      <a class="map-btn" href="https://maps.google.com/?q=Arzni+Garden" target="_blank">Բացել քարտեզ</a>
+    </div>
+
+ <div class="event">
+  <img src="church.jpg" alt="Սուրբ Մարիամ Աստվածածին եկեղեցի">
+  <div class="time">14:00</div>
+  <div class="title">Եկեղեցի</div>
+  <div class="place">Սուրբ Մարիամ Աստվածածին եկեղեցի</div>
+<a class="map-btn" 
+   href="https://www.google.com/maps?q=Surb+Mariam+Astvatsatsin+Church,+Mikaelyan+St+1,+Yerevan,+Armenia" 
+   target="_blank" 
+   rel="noopener noreferrer">
+   Բացել քարտեզ
+</a>
+</div>
+
+    <div class="event">
+      <img src="restaurant.jpg" alt="">
+      <div class="time">17:00</div>
+      <div class="title">Ռեստորան</div>
+      <div class="place">Լիաննա Գարդեն</div>
+      <a class="map-btn" href="https://maps.google.com/?q=Liana+Garden" target="_blank">Բացել քարտեզ</a>
+    </div>
+
+  </div>
+
+</div>
+<div class="hero-slider reveal">
+
+  <div class="slide active" style="background-image: url('image1.jpg')"></div>
+  <div class="slide" style="background-image: url('image2.jpg')"></div>
+  <div class="slide" style="background-image: url('image3.jpg')"></div>
+    <div class="slide" style="background-image: url('image4.jpg')"></div>
+      <div class="slide" style="background-image: url('image5.jpg')"></div>
+
+  <!-- soft overlay -->
+  <div class="slider-overlay"></div>
+
+</div>
+<div class="calendar-soft reveal">
+  <div class="month-title">Հունիս 2026</div>
+
+  <div class="week">
+    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+  </div>
+
+  <div class="days-soft">
+
+    <!-- empty for alignment (June 1, 2026 = Monday) -->
+    <span class="empty"></span>
+
+    <span>1</span>
+    <span>2</span>
+    <span>3</span>
+    <span>4</span>
+    <span>5</span>
+    <span>6</span>
+
+    <!-- 💗 June 7 = Sunday -->
+    <span class="heart-day">7</span>
+
+    <span>8</span>
+    <span>9</span>
+    <span>10</span>
+    <span>11</span>
+    <span>12</span>
+    <span>13</span>
+    <span>14</span>
+
+    <span>15</span>
+    <span>16</span>
+    <span>17</span>
+    <span>18</span>
+    <span>19</span>
+    <span>20</span>
+    <span>21</span>
+
+    <span>22</span>
+    <span>23</span>
+    <span>24</span>
+    <span>25</span>
+    <span>26</span>
+    <span>27</span>
+    <span>28</span>
+
+    <span>29</span>
+    <span>30</span>
+    <span>31</span>
+
+  </div>
+
+  <div class="note">Our special day</div>
+</div>
+  <div class="divider"></div>
+
+  <!-- IMAGE -->
+  <div class="section paper final-img reveal">
+    <img src="img1.jpg" alt="">
+  </div>
+
+  <div class="divider"></div>
+
+
+
+  <div class="divider"></div>
+
+  <!-- END -->
+ <p class="final-text reveal">
+Սիրով հրավիրում ենք ձեզ կիսելու մեր երջանկությունը
+</p>
+
+</div>
+
+<div class="moment-credit">
+  <a href="https://moment.am" target="_blank" rel="noopener noreferrer">
+    moment.am
+  </a>
+</div>
+
+<script>
+const eventDate = new Date("June 7, 2026 00:00:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const diff = eventDate - now;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("minutes").innerText = minutes;
+  document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+
+function showNextSlide() {
+  slides[index].classList.remove('active');
+
+  index = (index + 1) % slides.length;
+
+  slides[index].classList.add('active');
+}
+
+setInterval(showNextSlide, 2000); // 4s → 3s
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+const music = document.getElementById("weddingMusic");
+const btn = document.getElementById("musicBtn");
+
+let started = false;
+
+/* 🔥 SAFE START FUNCTION */
+async function startMusic() {
+  if (started) return;
+
+  try {
+    // սպասում ենք որ audio-ն պատրաստ լինի
+    await music.play();
+
+    // փոքր delay WP fix-ի համար
+    setTimeout(() => {
+      music.currentTime = 0; // որովհետև դու արդեն կտրել ես ֆայլը
+    }, 100);
+
+    btn.classList.add("active");
+    btn.innerHTML = "❚❚";
+
+    started = true;
+
+  } catch (e) {
+    console.log(e);
+  }
+}
+
+/* SCROLL */
+window.addEventListener("scroll", startMusic);
+
+/* CLICK ANYWHERE */
+document.addEventListener("click", startMusic, { once: true });
+
+/* BUTTON */
+btn.addEventListener("click", (e) => {
+  e.stopPropagation();
+
+  if (music.paused) {
+    startMusic();
+  } else {
+    music.pause();
+    btn.innerHTML = "♫";
+  }
+});
+</script>
+
+</body>
+</html>
